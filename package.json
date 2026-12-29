@@ -4,30 +4,34 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "dev:turbo": "next dev --turbo",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@next/font": "^13.0.0",
     "autoprefixer": "^10.4.13",
-    "next": "^13.0.0",
+    "next": "^16.5.3",
+    "next-intl": "^4.17.5",
     "postcss": "^8.4.18",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-feather": "^2.0.10",
-    "tailwindcss": "^3.2.1"
+    "tailwindcss": "^3.2.1",
+    "three": "^0.188.0"
   },
   "devDependencies": {
-    "@types/node": "18.11.8",
-    "@types/react": "18.0.24",
-    "@types/react-dom": "18.0.8",
-    "@typescript-eslint/eslint-plugin": "^5.41.0",
-    "eslint": "8.26.0",
-    "eslint-config-next": "^13.0.0",
-    "eslint-config-prettier": "^8.5.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.188.0",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "^16.5.3",
+    "eslint-config-prettier": "^10.0.0",
     "prettier": "^2.7.1",
-    "typescript": "4.8.4"
+    "typescript": "~5.9.3"
+  },
+  "engines": {
+    "node": ">=20.9.0"
   }
 }

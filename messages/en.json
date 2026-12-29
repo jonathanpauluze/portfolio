@@ -1,0 +1,188 @@
+{
+  "metadata": {
+    "title": "Jonathan Pauluze | Front-end developer",
+    "description": "Jonathan Pauluze, front-end developer in Rio de Janeiro, Brazil. Explore my work, experience and experiments in creative coding."
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "label": "Portfolio navigation",
+    "home": "Jonathan Pauluze, home",
+    "work": "Work",
+    "experience": "Experience",
+    "about": "About",
+    "darkMode": "Switch to dark mode",
+    "lightMode": "Switch to light mode",
+    "commands": "Commands",
+    "openCommands": "Open command palette",
+    "language": "Mudar idioma para português"
+  },
+  "hero": {
+    "portrait": "Portrait of Jonathan Pauluze",
+    "location": "Rio de Janeiro, Brazil",
+    "company": "Currently at Planne",
+    "role": "Front-end developer",
+    "intro": "I build web products with React and TypeScript, and explore where code meets music and games.",
+    "explore": "Explore my work"
+  },
+  "work": {
+    "heading": "Selected work",
+    "more": "More on GitHub",
+    "subtitle": "Making an unusual instrument easier to learn.",
+    "try": "Try Otamaroll",
+    "source": "Source code",
+    "lead": "A free, open-source web app for playing along with songs on the Otamatone.",
+    "description": "Instead of reading sheet music, follow the colored notes toward the instrument's stem. Their height indicates where to place your finger.",
+    "technical": "What’s under the hood",
+    "features": {
+      "render": {
+        "title": "Real-time rendering",
+        "description": "PixiJS note track, synchronized with the audio clock."
+      },
+      "pitch": {
+        "title": "Pitch recognition",
+        "description": "Microphone scoring and instrument calibration, processed locally."
+      },
+      "editing": {
+        "title": "Song editing",
+        "description": "MIDI import, note editing and JSON export."
+      }
+    },
+    "built": "Built with",
+    "technologies": "Project technologies",
+    "previewAlt": "The actual Otamaroll practice interface, with color-coded notes approaching the instrument stem, tempo and playback controls.",
+    "previewPlay": "Play demo",
+    "previewStop": "Stop demo",
+    "previewCaption": "Silent recording of the real app"
+  },
+  "career": {
+    "heading": "Professional experience",
+    "intro": "Product teams, e-commerce and digital health.",
+    "education": "Education"
+  },
+  "about": {
+    "heading": "Beyond the code",
+    "hint": "Pick a pad to get to know me.",
+    "pads": {
+      "0": {
+        "label": "On repeat",
+        "title": "Avenged Sevenfold",
+        "story": "My favorite band. Hit shuffle, though, and you might go straight from Avenged Sevenfold to Mariya Takeuchi’s Japanese city pop."
+      },
+      "1": {
+        "label": "Synthwave",
+        "title": "The Midnight",
+        "story": "I’m also into NINA, Dead Astronauts and Kavinsky. Some of that synthwave aesthetic made its way into this portfolio."
+      },
+      "2": {
+        "label": "Rhythm",
+        "title": "One more song",
+        "story": "Guitar Hero, Taiko no Tatsujin, DJMAX… Give me buttons to press in time with the music and you’ve got my attention."
+      },
+      "3": {
+        "label": "Indies",
+        "title": "One more try",
+        "story": "I enjoy building a deck in Slay the Spire just as much as trying to land that one jump in Celeste."
+      },
+      "4": {
+        "label": "Cards",
+        "title": "Magic and KeyForge",
+        "story": "My love of card games extends beyond the screen. Magic: The Gathering and KeyForge are two of my favorites."
+      },
+      "5": {
+        "label": "Ranked",
+        "title": "Stuck in Diamond",
+        "story": "I play competitive Marvel Rivals on PC. So far, Diamond has become my permanent address."
+      },
+      "6": {
+        "label": "Otamatone",
+        "title": "A side project",
+        "story": "I own an Otamatone. I combined it with my love of rhythm games and built Otamaroll."
+      },
+      "7": {
+        "label": "Cinema",
+        "title": "One more episode",
+        "story": "When I put the controller down, I like watching movies, shows and anime. The hard part is picking what to watch."
+      },
+      "8": {
+        "label": "Wishlist",
+        "title": "Bastl Kastle 2 Alchemist",
+        "story": "This and the Polyend Tracker are on my wishlist. For now, very much on the list."
+      }
+    }
+  },
+  "credits": {
+    "link": "Credits",
+    "title": "Credits and copyright",
+    "art": "Art and animation",
+    "music": "Music and 3D model",
+    "design": "Interface",
+    "deathbat": "Original design by Micah Montague.",
+    "celeste": "Madeline sprites adapted for the animation.",
+    "gojo": "Character by Gege Akutami. Illustration by",
+    "model": "Animation and preview image adapted from the model.",
+    "instruments": "Instruments illustrated",
+    "rights": "Trademarks and images belong to their respective owners."
+  },
+  "contact": {
+    "heading": "Elsewhere",
+    "country": "Brazil",
+    "top": "Back to top"
+  },
+  "art": {
+    "interactive": "Interactive artwork. Move the pointer or use the arrow keys.",
+    "paused": "Artwork paused.",
+    "decorative": "Decorative artwork",
+    "fallback": "Interactive generative artwork.",
+    "pause": "Pause artwork",
+    "play": "Animate artwork"
+  },
+  "commands": {
+    "title": "Command palette",
+    "search": "Search commands",
+    "placeholder": "Type a command or search…",
+    "available": "Available commands",
+    "empty": "No matching commands.",
+    "navigate": "↑ ↓ to navigate · Enter to select",
+    "adaptation": "Animation adapted",
+    "close": "Esc to close",
+    "names": {
+      "projects": "Selected project",
+      "experience": "Professional experience",
+      "about": "Beyond the code",
+      "contact": "Contact",
+      "github": "Open GitHub",
+      "linkedin": "Open LinkedIn",
+      "theme": "Toggle theme",
+      "art": "Generate another art variation",
+      "pattern": "Artwork",
+      "motion": "Toggle artwork motion",
+      "oiia": "Spin the cat",
+      "egg": "Open the hidden instrument"
+    }
+  },
+  "egg": {
+    "label": "Interactive Otamatone",
+    "close": "Close",
+    "pitch": "Instrument pitch",
+    "audioError": "Audio unavailable",
+    "instructions": "Click or drag on the stem",
+    "wah": "Hold the face for a wah"
+  },
+  "profile": {
+    "present": "present",
+    "roles": {
+      "developer": "Front-End Developer",
+      "junior": "Junior Front-End Developer"
+    },
+    "jobs": {
+      "planne": "Developing, maintaining and improving products through new features, bug fixes and refactoring. Using spec-driven development (SDD) supported by Cursor and Claude Code for technical documentation, solution planning and implementation.",
+      "conexa": "Developed features and maintained applications using React and Angular, collaborating on the design system and internal libraries.",
+      "conexaJunior": "Developed and maintained React and TypeScript applications, as well as legacy applications built with Vue 2 and JSP.",
+      "n1": "Worked on e-commerce stores using VTEX and VTEX IO."
+    },
+    "education": {
+      "software": "Software Engineering",
+      "systems": "Systems Analysis and Development"
+    }
+  }
+}
