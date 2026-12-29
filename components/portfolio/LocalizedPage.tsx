@@ -1,7 +1,8 @@
 import Portfolio from './Portfolio'
+import BeyondTheCode from './BeyondTheCode'
 import ProjectPreview from './ProjectPreview'
 import SocialIcon from './SocialIcon'
-import { education, experience, links, technology } from '../../lib/profile'
+import { education, experience, links } from '../../lib/profile'
 
 import { useFormatter, useTranslations } from 'next-intl'
 
@@ -122,34 +123,32 @@ export default function LocalizedPage() {
           ))}
         </div>
       </section>
-      <section id="about" className="section about-grid" tabIndex={-1}>
-        <div data-reveal>
-          <h2>{t('about.heading')}</h2>
-          <p className="aboutcopy">{t('about.intro')}</p>
-          <ul className="tech-list">
-            {technology.map((tech) => (
-              <li key={tech}>{tech}</li>
-            ))}
-          </ul>
+      <section
+        className="section career education"
+        aria-labelledby="education-heading"
+      >
+        <div className="section-head" data-reveal>
+          <h2 id="education-heading">{t('career.education')}</h2>
         </div>
-        <div data-reveal>
-          <h2>{t('about.education')}</h2>
-          <div className="edu-list">
-            {education.map((item) => (
-              <article key={item.title}>
+        <div className="career-list">
+          {education.map((item) => (
+            <article className="job" key={item.title} data-reveal>
+              <div className="company">
+                {item.school}
+                <span>{item.period}</span>
+              </div>
+              <div className="position">
                 <h3>
                   {item.title === 'CS50x'
                     ? item.title
                     : t(`profile.education.${item.title}`)}
                 </h3>
-                <p>
-                  {item.school} · {item.period}
-                </p>
-              </article>
-            ))}
-          </div>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
+      <BeyondTheCode />
       <section
         id="contact"
         className="contact"

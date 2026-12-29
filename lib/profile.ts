@@ -63,12 +63,3 @@ export const education = [
   { title: 'systems', school: 'Estácio de Sá', period: '2020–2022' },
   { title: 'CS50x', school: 'Harvard University', period: '2021' },
 ] as const
-
-export const technology = [
-  'TypeScript',
-  'React',
-  'Next.js',
-  'Vue.js',
-  'Angular',
-  'Laravel',
-]

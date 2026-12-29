@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "title": "Jonathan Pauluze — Desenvolvedor front-end",
+    "title": "Jonathan Pauluze | Desenvolvedor front-end",
     "description": "Jonathan Pauluze, desenvolvedor front-end no Rio de Janeiro, Brasil. Conheça meu trabalho, minha trajetória e experimentos com código criativo."
   },
   "nav": {
     "skip": "Ir para o conteúdo",
     "label": "Navegação do portfólio",
-    "home": "Jonathan Pauluze — início",
+    "home": "Jonathan Pauluze, início",
     "work": "Projetos",
     "experience": "Experiência",
     "about": "Sobre",
@@ -56,12 +56,59 @@
   },
   "career": {
     "heading": "Experiência profissional",
-    "intro": "Times de produto, e-commerce e saúde digital."
+    "intro": "Times de produto, e-commerce e saúde digital.",
+    "education": "Formação"
   },
   "about": {
     "heading": "Além do código",
-    "intro": "Música, jogos e código criativo são minhas formas favoritas de experimentar fora do trabalho. Também exploro como a IA pode apoiar o desenvolvimento de software de forma consciente, um experimento de cada vez.",
-    "education": "Formação"
+    "hint": "Escolha uma tecla para me conhecer melhor.",
+    "pads": {
+      "0": {
+        "label": "No fone",
+        "title": "Avenged Sevenfold",
+        "story": "É minha banda favorita. Mas, se deixar no aleatório, dá pra sair de Avenged Sevenfold e cair direto no city pop da Mariya Takeuchi."
+      },
+      "1": {
+        "label": "Synthwave",
+        "title": "The Midnight",
+        "story": "Também curto NINA, Dead Astronauts e Kavinsky. O visual do synthwave acabou vindo parar aqui no portfólio."
+      },
+      "2": {
+        "label": "Ritmo",
+        "title": "Mais uma música",
+        "story": "Guitar Hero, Taiko no Tatsujin, DJMAX… Se o jogo me deixa apertar botões no ritmo da música, já tem minha atenção."
+      },
+      "3": {
+        "label": "Indies",
+        "title": "Mais uma tentativa",
+        "story": "Gosto tanto de montar um baralho em Slay the Spire quanto de tentar acertar aquele pulo em Celeste."
+      },
+      "4": {
+        "label": "Cartas",
+        "title": "Magic e KeyForge",
+        "story": "Meu gosto por cartas também vai além da tela. Magic: The Gathering e KeyForge estão entre os meus favoritos."
+      },
+      "5": {
+        "label": "Ranqueada",
+        "title": "Preso no Diamante",
+        "story": "Jogo Marvel Rivals competitivo no PC. Até agora, o Diamante virou meu endereço fixo."
+      },
+      "6": {
+        "label": "Otamatone",
+        "title": "Deu em projeto",
+        "story": "Tenho um Otamatone em casa. Juntei o instrumento com meu gosto por jogos de ritmo e fiz o Otamaroll."
+      },
+      "7": {
+        "label": "Cinema",
+        "title": "Só mais um episódio",
+        "story": "Quando largo o controle, gosto de assistir a filmes, séries e animes. A parte difícil é decidir o que ver."
+      },
+      "8": {
+        "label": "Desejos",
+        "title": "Bastl Kastle 2 Alchemist",
+        "story": "Esse e o Polyend Tracker estão na minha lista de desejos. Por enquanto, só na lista mesmo."
+      }
+    }
   },
   "contact": {
     "heading": "Onde me encontrar",
@@ -87,7 +134,7 @@
     "names": {
       "projects": "Projeto selecionado",
       "experience": "Experiência profissional",
-      "about": "Sobre e formação",
+      "about": "Além do código",
       "contact": "Contato",
       "github": "Abrir GitHub",
       "linkedin": "Abrir LinkedIn",
