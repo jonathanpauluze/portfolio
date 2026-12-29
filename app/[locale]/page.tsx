@@ -1,7 +1,7 @@
 import { hasLocale } from 'next-intl'
 import { setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
-import LocalizedPage from '../../components/portfolio/LocalizedPage'
+import LocalizedPage from '../../components/LocalizedPage'
 import { routing } from '../../i18n/routing'
 
 export default async function Home({

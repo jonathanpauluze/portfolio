@@ -24,11 +24,15 @@ npm run start
 
 - `app/[locale]/`: shared localized page and layout.
 - `i18n/` and `messages/`: locale routing and translation dictionaries.
-- `components/portfolio/`: interactive hero, project preview, command palette and sound experiment.
+- `components/` contains the page composition (`LocalizedPage.tsx`), interactive shell (`Portfolio.tsx`) and command palette (`CommandPalette.tsx`).
+  - `sections/` contains `BeyondTheCode.tsx` and `ProjectPreview.tsx`.
+  - `artwork/` contains the hero canvas (`GenerativeArt.tsx`) and animated pad scenes (`PadScene.tsx`).
+  - `easter-eggs/` contains the playable Otamatone and spinning cat. `SpinningCat.tsx` loads the Three.js scene in `oiiaScene.ts` on demand.
+  - `ui/` contains the credits dialog, social icons and the legacy `Button/` component.
 - `lib/profile.ts`: professional experience, education and external links.
 - `lib/artwork.ts`: seeded Canvas artwork renderer.
 - `styles/globals.css`: responsive editorial layout, light/dark theme and motion.
-- `public/`: portrait, locally hosted Figtree font and existing résumé.
+- `public/`: portrait, résumé, fonts, project previews, sprites, audio, 3D model and licenses.
 
 The Otamaroll preview uses the real silent GIF recording from [its repository](https://github.com/jonathanpauluze/otamaroll) (`docs/otamaroll.gif`, commit `423d79a`), with a still frame extracted from the same recording. The recording plays only when requested and stops when it leaves the viewport. The artwork is rendered locally using Canvas; the hidden instrument synthesizes individual notes locally using Web Audio, without autoplay.
 

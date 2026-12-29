@@ -1,8 +1,8 @@
 import Portfolio from './Portfolio'
-import BeyondTheCode from './BeyondTheCode'
-import ProjectPreview from './ProjectPreview'
-import SocialIcon from './SocialIcon'
-import { education, experience, links } from '../../lib/profile'
+import BeyondTheCode from './sections/BeyondTheCode'
+import ProjectPreview from './sections/ProjectPreview'
+import SocialIcon from './ui/SocialIcon'
+import { education, experience, links } from '../lib/profile'
 
 import { useFormatter, useTranslations } from 'next-intl'
 

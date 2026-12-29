@@ -3,14 +3,14 @@
 import { ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
-import { Link } from '../../i18n/navigation'
+import { Link } from '../i18n/navigation'
 import { Command, Moon, Sun } from 'react-feather'
-import { makeSeed, Pattern, pickPattern } from '../../lib/artwork'
-import { links } from '../../lib/profile'
-import GenerativeArt from './GenerativeArt'
+import { makeSeed, Pattern, pickPattern } from '../lib/artwork'
+import { links } from '../lib/profile'
+import GenerativeArt from './artwork/GenerativeArt'
 import CommandPalette, { CommandAction } from './CommandPalette'
-import Credits from './Credits'
-import SocialIcon from './SocialIcon'
+import Credits from './ui/Credits'
+import SocialIcon from './ui/SocialIcon'
 
 export default function Portfolio({ children }: { children: ReactNode }) {
   const t = useTranslations()

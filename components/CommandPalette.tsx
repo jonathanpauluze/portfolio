@@ -2,10 +2,10 @@
 
 import { type MouseEvent, useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { Pattern, patterns, patternKeys } from '../../lib/artwork'
-import { links } from '../../lib/profile'
-import SpinningCat from './SpinningCat'
-import Otamatone from './Otamatone'
+import { Pattern, patterns, patternKeys } from '../lib/artwork'
+import { links } from '../lib/profile'
+import SpinningCat from './easter-eggs/SpinningCat'
+import Otamatone from './easter-eggs/Otamatone'
 
 export type CommandAction =
   | 'work'

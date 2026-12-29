@@ -1,6 +1,6 @@
 'use client'
 
-import PadScene from './PadScene'
+import PadScene from '../artwork/PadScene'
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import {
