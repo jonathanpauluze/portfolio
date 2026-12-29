@@ -695,12 +695,10 @@ main[tabindex]:focus {
   margin-top: 14px;
   max-width: 240px;
 }
-.career-list {
+.job + .job {
   border-top: 1px solid var(--line);
 }
 .job {
-  padding: 22px 0;
-  border-bottom: 1px solid var(--line);
   display: grid;
   grid-template-columns: 115px minmax(0, 1fr);
   gap: 24px;
@@ -1657,8 +1655,18 @@ main[tabindex]:focus {
   }
 }
 
-.education .job:last-child {
-  border-bottom: 0;
+@media (min-width: 761px) {
+  .career .section-head {
+    position: sticky;
+    top: 104px;
+    align-self: start;
+    margin-bottom: 0;
+  }
+}
+.career .job:first-child {
+  padding-top: 0;
+}
+.career .job:last-child {
   padding-bottom: 0;
 }
 .sampler-body {
@@ -1870,4 +1878,83 @@ main[tabindex]:focus {
   height: 100%;
   pointer-events: none;
   mask-image: linear-gradient(black 55%, transparent 92%);
+}
+
+.footer,
+.footer-links {
+  align-items: center;
+  flex-wrap: wrap;
+}
+.footer-links {
+  display: flex;
+  gap: 18px;
+}
+.credits-link {
+  border: 0;
+  background: none;
+  color: inherit;
+  padding: 6px 0;
+}
+.credits-link:hover,
+.credits-dialog a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html:has(.credits-dialog[open]) {
+  overflow: hidden;
+}
+.credits-dialog {
+  margin: auto;
+  overscroll-behavior: contain;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.credits-dialog header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg);
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.credits-dialog h2 {
+  font-size: 22px;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  margin: 0;
+}
+.credits-dialog button {
+  display: grid;
+  place-items: center;
+}
+.credits-dialog section,
+.credits-note {
+  padding: 18px 22px;
+  color: var(--muted);
+}
+.credits-dialog section + section,
+.credits-note {
+  border-top: 1px solid var(--line);
+}
+.credits-dialog h3 {
+  font-size: 17px;
+  margin: 0;
+  color: var(--ink);
+}
+.credits-dialog p {
+  margin: 0;
+}
+.credits-dialog section p {
+  margin-top: 12px;
+}
+.credits-dialog a {
+  color: var(--ink);
+  text-decoration-color: var(--muted);
+}
+.credits-note {
+  font-size: 13px;
 }

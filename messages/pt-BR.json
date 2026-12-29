@@ -110,6 +110,19 @@
       }
     }
   },
+  "credits": {
+    "link": "Créditos",
+    "title": "Créditos e direitos autorais",
+    "art": "Arte e animação",
+    "music": "Música e modelo 3D",
+    "design": "Interface",
+    "deathbat": "Desenho original de Micah Montague.",
+    "celeste": "Sprites de Madeline adaptados para a animação.",
+    "gojo": "Personagem de Gege Akutami. Ilustração de",
+    "model": "Animação e imagem de prévia adaptadas do modelo.",
+    "instruments": "Instrumentos ilustrados",
+    "rights": "Marcas e imagens pertencem aos respectivos titulares."
+  },
   "contact": {
     "heading": "Onde me encontrar",
     "country": "Brasil",

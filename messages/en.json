@@ -110,6 +110,19 @@
       }
     }
   },
+  "credits": {
+    "link": "Credits",
+    "title": "Credits and copyright",
+    "art": "Art and animation",
+    "music": "Music and 3D model",
+    "design": "Interface",
+    "deathbat": "Original design by Micah Montague.",
+    "celeste": "Madeline sprites adapted for the animation.",
+    "gojo": "Character by Gege Akutami. Illustration by",
+    "model": "Animation and preview image adapted from the model.",
+    "instruments": "Instruments illustrated",
+    "rights": "Trademarks and images belong to their respective owners."
+  },
   "contact": {
     "heading": "Elsewhere",
     "country": "Brazil",

@@ -9,6 +9,7 @@ import { makeSeed, Pattern, pickPattern } from '../../lib/artwork'
 import { links } from '../../lib/profile'
 import GenerativeArt from './GenerativeArt'
 import CommandPalette, { CommandAction } from './CommandPalette'
+import Credits from './Credits'
 import SocialIcon from './SocialIcon'
 
 export default function Portfolio({ children }: { children: ReactNode }) {
@@ -38,7 +39,7 @@ export default function Portfolio({ children }: { children: ReactNode }) {
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault()
-        setPaletteOpen(true)
+        if (!document.querySelector('dialog[open]')) setPaletteOpen(true)
       }
     }
     window.addEventListener('keydown', onKey)
@@ -293,7 +294,10 @@ export default function Portfolio({ children }: { children: ReactNode }) {
       </main>
       <footer className="footer wrap">
         <span>Jonathan Pauluze · {t('contact.country')}</span>
-        <a href="#home">{t('contact.top')} ↑</a>
+        <div className="footer-links">
+          <Credits />
+          <a href="#home">{t('contact.top')} ↑</a>
+        </div>
       </footer>
       <CommandPalette
         open={paletteOpen}
