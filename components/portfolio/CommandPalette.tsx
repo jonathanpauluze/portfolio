@@ -145,22 +145,15 @@ export default function CommandPalette({ open, onDismiss, onCommand }: Props) {
     >
       {instrument ? (
         <>
-          <div className="egg-head">
-            <div>
-              <h2>Otamatone</h2>
-              <p>{eggCopy('subtitle')}</p>
-            </div>
-            <button
-              className="overlay-close"
-              type="button"
-              onClick={() => close()}
-              autoFocus
-            >
-              {eggCopy('close')}
-            </button>
-          </div>
+          <button
+            className="egg-close"
+            type="button"
+            aria-label={eggCopy('close')}
+            onClick={() => close()}
+          >
+            ×
+          </button>
           <Otamatone />
-          <p className="egg-footer">{eggCopy('footer')}</p>
         </>
       ) : (
         <>

@@ -41,11 +41,18 @@ export default function Otamatone() {
   const [playing, setPlaying] = useState(false)
   const [error, setError] = useState(false)
   const audio = useRef<AudioContext | null>(null)
-  const synth = useRef<{ oscillator: OscillatorNode; gain: GainNode } | null>(
-    null,
-  )
+  const synth = useRef<{
+    oscillator: OscillatorNode
+    gain: GainNode
+    filter: BiquadFilterNode
+  } | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const held = useRef(false)
+  const held = useRef<number | null>(null)
+  const face = useRef<number | string | null>(null)
+  const [open, setOpen] = useState(false)
+  const [hint, setHint] = useState<'instructions' | 'wah' | null>(
+    'instructions',
+  )
   const stop = useCallback(() => {
     if (timer.current) clearTimeout(timer.current)
     timer.current = null
@@ -61,6 +68,7 @@ export default function Otamatone() {
   }, [])
   function play(index: number, short = false) {
     if (timer.current) clearTimeout(timer.current)
+    setHint((h) => (h === 'instructions' ? 'wah' : h))
     try {
       const context = audio.current || new AudioContext()
       audio.current = context
@@ -81,7 +89,7 @@ export default function Otamatone() {
         gain.connect(context.destination)
         oscillator.start()
         gain.gain.setTargetAtTime(0.045, context.currentTime, 0.02)
-        synth.current = { oscillator, gain }
+        synth.current = { oscillator, gain, filter }
       } else
         synth.current.oscillator.frequency.setTargetAtTime(
           frequency(index),
@@ -90,31 +98,56 @@ export default function Otamatone() {
         )
       setPlaying(true)
       setError(false)
-      if (short) timer.current = setTimeout(stop, 650)
+      if (short && face.current === null && held.current === null)
+        timer.current = setTimeout(stop, 650)
     } catch {
       stop()
       setError(true)
     }
   }
-  const release = useCallback(() => {
-    if (held.current) {
-      held.current = false
-      stop()
-    }
-  }, [stop])
+  function release(event: PointerEvent<HTMLInputElement>) {
+    if (held.current !== event.pointerId) return
+    held.current = null
+    if (face.current === null) stop()
+  }
+  function squeeze(id: number | string) {
+    if (face.current !== null) return
+    face.current = id
+    setOpen(true)
+    setHint(null)
+    play(note)
+    if (audio.current)
+      synth.current?.filter.frequency.setTargetAtTime(
+        2200,
+        audio.current.currentTime,
+        0.045,
+      )
+  }
+  function relax(id: number | string) {
+    if (face.current !== id) return
+    face.current = null
+    setOpen(false)
+    if (audio.current)
+      synth.current?.filter.frequency.setTargetAtTime(
+        800,
+        audio.current.currentTime,
+        0.035,
+      )
+    if (held.current === null) stop()
+  }
   useEffect(() => {
     const halt = () => {
-      held.current = false
+      held.current = null
+      face.current = null
+      setOpen(false)
       stop()
     }
     const visibility = () => {
       if (document.hidden) halt()
     }
-    window.addEventListener('pointerup', release)
     window.addEventListener('blur', halt)
     document.addEventListener('visibilitychange', visibility)
     return () => {
-      window.removeEventListener('pointerup', release)
       window.removeEventListener('blur', halt)
       document.removeEventListener('visibilitychange', visibility)
       if (timer.current) clearTimeout(timer.current)
@@ -124,98 +157,112 @@ export default function Otamatone() {
       }
       synth.current = null
     }
-  }, [release, stop])
+  }, [stop])
   return (
-    <div className={`instrument-panel ${playing ? 'playing' : ''}`}>
-      <div className="instrument-art">
-        <div className="neck" />
-        <div className="instrument-body">
-          <i className="eye a" />
-          <i className="eye b" />
-          <i className="mouth" />
-        </div>
-        <div
-          className="neck-control"
-          style={{ '--thumb-inset': `${thumbInset}px` } as CSSProperties}
-        >
-          <div className="neck-slot" aria-hidden="true" />
-          <input
-            className="pitch-input"
-            type="range"
-            min={0}
-            max={notes.length - 1}
-            step={1}
-            value={note}
-            aria-label={t('pitch')}
-            aria-valuetext={notes[note]}
-            onPointerDown={(event) => {
-              if (!event.isPrimary || event.button !== 0) return
+    <div className="instrument-art">
+      <svg viewBox="0 0 200 640" aria-hidden="true">
+        <path
+          fill="#f6f5eb"
+          d="M82 456V35Q82 0 105 0C133 0 151 76 199 26C197 90 160 99 118 64V456Z"
+        />
+      </svg>
+      <div
+        className="neck-control"
+        style={{ '--thumb-inset': `${thumbInset}px` } as CSSProperties}
+      >
+        <div className="neck-slot" aria-hidden="true" />
+        <input
+          autoFocus
+          className="pitch-input"
+          aria-describedby={hint ? 'otama-tip' : undefined}
+          type="range"
+          min={0}
+          max={notes.length - 1}
+          step={1}
+          value={note}
+          aria-label={t('pitch')}
+          aria-valuetext={notes[note]}
+          onPointerDown={(event) => {
+            if (held.current !== null || event.button !== 0) return
+            event.preventDefault()
+            event.currentTarget.focus({ preventScroll: true })
+            event.currentTarget.setPointerCapture(event.pointerId)
+            held.current = event.pointerId
+            const value = pitchAtPointer(event)
+            setNote(value)
+            play(value)
+          }}
+          onPointerMove={(event) => {
+            if (held.current !== event.pointerId) return
+            const value = pitchAtPointer(event)
+            if (value === note) return
+            setNote(value)
+            play(value)
+          }}
+          onPointerUp={release}
+          onPointerCancel={release}
+          onLostPointerCapture={release}
+          onChange={(event) => {
+            const value = Number(event.target.value)
+            setNote(value)
+            play(value, true)
+          }}
+          onKeyUp={(e) => {
+            if (e.key === ' ') relax('space')
+          }}
+          onBlur={() => relax('space')}
+          onKeyDown={(event) => {
+            if (event.key === ' ') {
               event.preventDefault()
-              event.currentTarget.focus({ preventScroll: true })
-              event.currentTarget.setPointerCapture(event.pointerId)
-              held.current = true
-              const value = pitchAtPointer(event)
-              setNote(value)
-              play(value)
-            }}
-            onPointerMove={(event) => {
-              if (!held.current || !event.isPrimary) return
-              const value = pitchAtPointer(event)
-              if (value === note) return
-              setNote(value)
-              play(value)
-            }}
-            onPointerUp={release}
-            onPointerCancel={release}
-            onLostPointerCapture={release}
-            onChange={(event) => {
-              const value = Number(event.target.value)
-              setNote(value)
-              play(value, !held.current)
-            }}
-            onKeyDown={(event) => {
-              if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault()
-                play(note, true)
-              }
-            }}
+              squeeze('space')
+            } else if (event.key === 'Enter') {
+              event.preventDefault()
+              play(note, true)
+            }
+          }}
+        />
+        <div className="pitch-travel" aria-hidden="true">
+          <span
+            className="pitch-indicator"
+            style={{ top: `${(1 - note / (notes.length - 1)) * 100}%` }}
           />
-          <div className="pitch-travel" aria-hidden="true">
-            <span
-              className="pitch-indicator"
-              style={{ top: `${(1 - note / (notes.length - 1)) * 100}%` }}
-            />
-          </div>
         </div>
       </div>
-      <div className="widget-txt">
-        <h3>{t('heading')}</h3>
-        <div className="mini-wave" aria-hidden="true">
-          {[14, 24, 34, 17, 39, 26, 15, 32, 40, 23, 31, 12, 28, 33, 18, 24].map(
-            (h, i) => (
-              <i
-                key={i}
-                style={{ height: h, animationDelay: `${(i % 6) * 0.07}s` }}
-              />
-            ),
-          )}
-        </div>
-        <div>
-          <div className="pitch-readout">{notes[note]}</div>
-          <span className="pitch-hz">
-            {error ? t('audioError') : `${Math.round(frequency(note))} Hz`}
-          </span>
-        </div>
-        <button
-          type="button"
-          className="button-note"
-          aria-pressed={playing}
-          onClick={() => (playing ? stop() : play(note, true))}
-        >
-          {t(playing ? 'stop' : 'play')}
-        </button>
-        <p>{t('instructions')}</p>
-      </div>
+      <button
+        type="button"
+        aria-label={t('wah')}
+        aria-pressed={open}
+        className="instrument-body"
+        onPointerDown={(e) => {
+          if (e.button !== 0) return
+          e.preventDefault()
+          e.currentTarget.setPointerCapture(e.pointerId)
+          squeeze(e.pointerId)
+        }}
+        onPointerUp={(e) => relax(e.pointerId)}
+        onPointerCancel={(e) => relax(e.pointerId)}
+        onLostPointerCapture={(e) => relax(e.pointerId)}
+        onKeyDown={(e) => {
+          if (e.key === ' ' || e.key === 'Enter') {
+            e.preventDefault()
+            squeeze(e.key)
+          }
+        }}
+        onKeyUp={(e) => relax(e.key)}
+        onBlur={() => {
+          if (typeof face.current === 'string') relax(face.current)
+        }}
+      >
+        <i className="mouth" />
+      </button>
+      {hint && (
+        <span id="otama-tip" className={`toy-tip ${hint}`}>
+          {t(hint)}
+        </span>
+      )}
+      <span className="toy-note">
+        {error ? t('audioError') : playing ? notes[note] : ''}
+      </span>
     </div>
   )
 }

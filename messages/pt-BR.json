@@ -147,15 +147,11 @@
   },
   "egg": {
     "label": "Otamatone interativo",
-    "subtitle": "Um pequeno experimento sonoro.",
     "close": "Fechar",
-    "footer": "Inspirado pelo meu gosto por música e código criativo.",
-    "play": "Tocar nota",
-    "stop": "Parar nota",
-    "heading": "Toque uma nota.",
     "pitch": "Altura da nota",
     "audioError": "Áudio indisponível",
-    "instructions": "Arraste na haste ou use as setas do teclado. O som começa apenas quando você interage."
+    "instructions": "Toque ou deslize na haste",
+    "wah": "Aperte o rosto para fazer wah"
   },
   "profile": {
     "present": "atual",

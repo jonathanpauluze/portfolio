@@ -147,15 +147,11 @@
   },
   "egg": {
     "label": "Interactive Otamatone",
-    "subtitle": "A little sound experiment.",
     "close": "Close",
-    "footer": "Inspired by my love of music and creative coding.",
-    "play": "Play note",
-    "stop": "Stop note",
-    "heading": "Play a little note.",
     "pitch": "Instrument pitch",
     "audioError": "Audio unavailable",
-    "instructions": "Drag the neck or use arrow keys. Sound starts only when you interact."
+    "instructions": "Click or drag on the stem",
+    "wah": "Hold the face for a wah"
   },
   "profile": {
     "present": "present",
