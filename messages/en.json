@@ -130,6 +130,7 @@
     "available": "Available commands",
     "empty": "No matching commands.",
     "navigate": "↑ ↓ to navigate · Enter to select",
+    "adaptation": "Animation adapted",
     "close": "Esc to close",
     "names": {
       "projects": "Selected project",
@@ -142,6 +143,7 @@
       "art": "Generate another art variation",
       "pattern": "Artwork",
       "motion": "Toggle artwork motion",
+      "oiia": "Spin the cat",
       "egg": "Open the hidden instrument"
     }
   },

@@ -311,7 +311,7 @@ function cards(c: Brush, t: number) {
     const spread = progress ** 2 * (3 - 2 * progress)
     const lift = Math.sin(progress * Math.PI)
     c.translate(
-      240 + i * 48 * spread,
+      148 + i * 48 * spread,
       72 + Math.abs(i) * 6 * spread - 12 * lift,
     )
     c.rotate(i * (0.19 * spread + 0.075 * lift))
@@ -333,7 +333,7 @@ function cards(c: Brush, t: number) {
   }
 }
 function diamond(c: Brush, t: number) {
-  c.translate(240, 69 + 3 * Math.sin(t * 2))
+  c.translate(94, 69 + 3 * Math.sin(t * 2))
   const edge = '#b6b1fb'
   polygon(c, '#302a49', -57, -13, -32, -43, 32, -43, 57, -13, 0, 52)
   c.strokeStyle = edge
@@ -410,7 +410,7 @@ function otama(c: Brush, t: number) {
   for (const side of [-1, 1]) {
     const age = ((cycle + (side === 1 ? 1 : 0)) % 2) / 2
     c.save()
-    c.translate(235 + side * (79 + age * 72), 95 - age * 61)
+    c.translate(151 + age * 126, 95 - age * 61)
     c.rotate(side * 0.19)
     c.globalAlpha = Math.sin(Math.PI * age) ** 0.8
     c.fillStyle = side === 1 ? colors[1] : colors[0]
@@ -419,7 +419,7 @@ function otama(c: Brush, t: number) {
     c.fillText('wah', 0, 0)
     c.restore()
   }
-  c.translate(235, 109 - 3 * beat)
+  c.translate(70, 109 - 3 * beat)
   c.rotate(0.12 * Math.sin(t * 4))
   c.fillStyle = '#faf5e8'
   c.beginPath()
@@ -476,6 +476,7 @@ function panel(
   }
 }
 function cinema(c: Brush, t: number) {
+  c.translate(-72, 0)
   // A tiny film projector with a landscape scrolling inside its frame.
   c.save()
   polygon(c, '#ffda9824', 161, 66, 317, 15, 317, 129, 161, 94)
@@ -536,7 +537,7 @@ function cinema(c: Brush, t: number) {
   c.restore()
 }
 function wishlist(c: Brush, t: number) {
-  c.translate(240, 72 + 1.6 * Math.sin(t * 1.8))
+  c.translate(126, 72 + 1.6 * Math.sin(t * 1.8))
   const ink = '#eeeaf5',
     mint = '#62efbb',
     dark = '#16161d'

@@ -4,6 +4,7 @@ import { type MouseEvent, useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Pattern, patterns, patternKeys } from '../../lib/artwork'
 import { links } from '../../lib/profile'
+import SpinningCat from './SpinningCat'
 import Otamatone from './Otamatone'
 
 export type CommandAction =
@@ -76,10 +77,35 @@ export default function CommandPalette({ open, onDismiss, onCommand }: Props) {
   const returnFocus = useRef<HTMLElement | null>(null)
   const [query, setQuery] = useState('')
   const [index, setIndex] = useState(0)
-  const [instrument, setInstrument] = useState(false)
+  const [activeEgg, setActiveEgg] = useState<string | null>(null)
+  const audio = useRef<HTMLAudioElement | null>(null)
+  function stopEgg() {
+    audio.current?.pause()
+    audio.current = null
+    setActiveEgg(null)
+  }
+  useEffect(() => {
+    const stop = () => {
+      if (audio.current) stopEgg()
+    }
+    window.addEventListener('blur', stop)
+    document.addEventListener('visibilitychange', stop)
+    return () => {
+      window.removeEventListener('blur', stop)
+      document.removeEventListener('visibilitychange', stop)
+      audio.current?.pause()
+    }
+  }, [])
+  useEffect(() => {
+    if (!open) return
+    if (activeEgg) dialog.current?.querySelector('button')?.focus()
+    else input.current?.focus()
+  }, [open, activeEgg])
   const normalized = query.trim().toLowerCase()
   const choices =
-    normalized === '/otamatone'
+    normalized === '/oiia'
+      ? [{ ...egg, command: normalized, name: t('names.oiia') }]
+      : normalized === '/otamatone'
       ? [egg]
       : commands.filter((c) =>
           `${c.name} ${c.command}`.toLowerCase().includes(normalized),
@@ -93,7 +119,7 @@ export default function CommandPalette({ open, onDismiss, onCommand }: Props) {
           : null
       setQuery('')
       setIndex(0)
-      setInstrument(false)
+      stopEgg()
       element.showModal()
       input.current?.focus()
     }
@@ -101,13 +127,22 @@ export default function CommandPalette({ open, onDismiss, onCommand }: Props) {
   }, [open])
   function close(restore = true) {
     dialog.current?.close()
-    setInstrument(false)
+    stopEgg()
     onDismiss()
     if (restore) returnFocus.current?.focus({ preventScroll: true })
   }
   function execute(command: Command) {
     if (command.action === 'egg') {
-      setInstrument(true)
+      if (command.command === '/oiia') {
+        const beat = new Audio('/oiia.mp3')
+        beat.loop = true
+        beat.volume = 0.35
+        audio.current = beat
+        void beat.play().catch(() => {
+          if (audio.current === beat) stopEgg()
+        })
+      }
+      setActiveEgg(command.command)
       return
     }
     const navigation = [
@@ -133,8 +168,14 @@ export default function CommandPalette({ open, onDismiss, onCommand }: Props) {
   return (
     <dialog
       ref={dialog}
-      className={`overlay ${instrument ? 'egg-dialog' : 'command-dialog'}`}
-      aria-label={instrument ? eggCopy('label') : t('title')}
+      className={`overlay ${activeEgg ? 'egg-dialog' : 'command-dialog'}`}
+      aria-label={
+        activeEgg === '/oiia'
+          ? t('names.oiia')
+          : activeEgg
+          ? eggCopy('label')
+          : t('title')
+      }
       onCancel={(event) => {
         event.preventDefault()
         close()
@@ -143,7 +184,7 @@ export default function CommandPalette({ open, onDismiss, onCommand }: Props) {
         if (event.target === event.currentTarget) close()
       }}
     >
-      {instrument ? (
+      {activeEgg ? (
         <>
           <button
             className="egg-close"
@@ -153,7 +194,11 @@ export default function CommandPalette({ open, onDismiss, onCommand }: Props) {
           >
             ×
           </button>
-          <Otamatone />
+          {activeEgg === '/oiia' ? (
+            <SpinningCat audio={audio} />
+          ) : (
+            <Otamatone />
+          )}
         </>
       ) : (
         <>

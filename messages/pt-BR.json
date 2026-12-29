@@ -130,6 +130,7 @@
     "available": "Comandos disponíveis",
     "empty": "Nenhum comando encontrado.",
     "navigate": "↑ ↓ para navegar · Enter para selecionar",
+    "adaptation": "Animação adaptada",
     "close": "Esc para fechar",
     "names": {
       "projects": "Projeto selecionado",
@@ -142,6 +143,7 @@
       "art": "Gerar outra variação da arte",
       "pattern": "Arte",
       "motion": "Alternar movimento da arte",
+      "oiia": "Girar o gatinho",
       "egg": "Abrir o instrumento escondido"
     }
   },

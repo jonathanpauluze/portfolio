@@ -1836,3 +1836,38 @@ main[tabindex]:focus {
   margin: 0;
   width: 100%;
 }
+
+.oiia {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(99vw, 80dvh, 690px);
+  height: auto;
+  pointer-events: none;
+}
+.oiia-credit {
+  position: absolute;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  inset-inline: 12px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #cbc7d6;
+}
+.oiia-credit a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.oiia:not(.ready) {
+  background: center / contain no-repeat url('/oiia-still.webp');
+}
+
+.oiia-lights {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mask-image: linear-gradient(black 55%, transparent 92%);
+}
