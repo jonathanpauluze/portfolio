@@ -1,0 +1,130 @@
+{
+  "metadata": {
+    "title": "Jonathan Pauluze — Desenvolvedor front-end",
+    "description": "Jonathan Pauluze, desenvolvedor front-end no Rio de Janeiro, Brasil. Conheça meu trabalho, minha trajetória e experimentos com código criativo."
+  },
+  "nav": {
+    "skip": "Ir para o conteúdo",
+    "label": "Navegação do portfólio",
+    "home": "Jonathan Pauluze — início",
+    "work": "Projetos",
+    "experience": "Experiência",
+    "about": "Sobre",
+    "darkMode": "Ativar tema escuro",
+    "lightMode": "Ativar tema claro",
+    "commands": "Comandos",
+    "openCommands": "Abrir paleta de comandos",
+    "language": "Switch language to English"
+  },
+  "hero": {
+    "portrait": "Retrato de Jonathan Pauluze",
+    "location": "Rio de Janeiro, Brasil",
+    "company": "Atualmente na Planne",
+    "role": "Desenvolvedor front-end",
+    "intro": "Desenvolvo produtos web com React e TypeScript e exploro o encontro entre código, música e jogos.",
+    "explore": "Conheça meus projetos"
+  },
+  "work": {
+    "heading": "Projetos selecionados",
+    "more": "Mais no GitHub",
+    "subtitle": "Tornando um instrumento incomum mais fácil de aprender.",
+    "try": "Experimente o Otamaroll",
+    "source": "Código-fonte",
+    "lead": "Um aplicativo web gratuito e de código aberto para tocar músicas no Otamatone.",
+    "description": "Em vez de ler partituras, acompanhe as notas coloridas em direção à haste do instrumento. A altura indica onde posicionar o dedo.",
+    "technical": "Por trás do projeto",
+    "features": {
+      "render": {
+        "title": "Renderização em tempo real",
+        "description": "Pista de notas com PixiJS, sincronizada ao relógio de áudio."
+      },
+      "pitch": {
+        "title": "Detecção de afinação",
+        "description": "Pontuação via microfone e calibração do instrumento, processadas localmente."
+      },
+      "editing": {
+        "title": "Edição de músicas",
+        "description": "Importação de MIDI, edição de notas e exportação em JSON."
+      }
+    },
+    "built": "Desenvolvido com",
+    "technologies": "Tecnologias do projeto",
+    "previewAlt": "Interface real de prática do Otamaroll, com notas coloridas se aproximando da haste, controle de andamento e reprodução.",
+    "previewPlay": "Ver demonstração",
+    "previewStop": "Parar demonstração",
+    "previewCaption": "Gravação do aplicativo real, sem som"
+  },
+  "career": {
+    "heading": "Experiência profissional",
+    "intro": "Times de produto, e-commerce e saúde digital."
+  },
+  "about": {
+    "heading": "Além do código",
+    "intro": "Música, jogos e código criativo são minhas formas favoritas de experimentar fora do trabalho. Também exploro como a IA pode apoiar o desenvolvimento de software de forma consciente, um experimento de cada vez.",
+    "education": "Formação"
+  },
+  "contact": {
+    "heading": "Onde me encontrar",
+    "country": "Brasil",
+    "top": "Voltar ao topo"
+  },
+  "art": {
+    "interactive": "Arte interativa. Mova o cursor ou use as setas do teclado.",
+    "paused": "Arte pausada.",
+    "decorative": "Arte decorativa",
+    "fallback": "Arte generativa interativa.",
+    "pause": "Pausar arte",
+    "play": "Animar arte"
+  },
+  "commands": {
+    "title": "Paleta de comandos",
+    "search": "Buscar comandos",
+    "placeholder": "Digite um comando ou busque…",
+    "available": "Comandos disponíveis",
+    "empty": "Nenhum comando encontrado.",
+    "navigate": "↑ ↓ para navegar · Enter para selecionar",
+    "close": "Esc para fechar",
+    "names": {
+      "projects": "Projeto selecionado",
+      "experience": "Experiência profissional",
+      "about": "Sobre e formação",
+      "contact": "Contato",
+      "github": "Abrir GitHub",
+      "linkedin": "Abrir LinkedIn",
+      "theme": "Alternar tema",
+      "art": "Gerar outra variação da arte",
+      "pattern": "Arte",
+      "motion": "Alternar movimento da arte",
+      "egg": "Abrir o instrumento escondido"
+    }
+  },
+  "egg": {
+    "label": "Otamatone interativo",
+    "subtitle": "Um pequeno experimento sonoro.",
+    "close": "Fechar",
+    "footer": "Inspirado pelo meu gosto por música e código criativo.",
+    "play": "Tocar nota",
+    "stop": "Parar nota",
+    "heading": "Toque uma nota.",
+    "pitch": "Altura da nota",
+    "audioError": "Áudio indisponível",
+    "instructions": "Arraste na haste ou use as setas do teclado. O som começa apenas quando você interage."
+  },
+  "profile": {
+    "present": "atual",
+    "roles": {
+      "developer": "Desenvolvedor front-end",
+      "junior": "Desenvolvedor front-end júnior"
+    },
+    "jobs": {
+      "planne": "Desenvolvimento, manutenção e melhoria contínua dos produtos, com novas funcionalidades, correções e refatoração. Utilizo desenvolvimento orientado a especificações (SDD), com apoio de Cursor e Claude Code na documentação técnica, planejamento de soluções e implementação.",
+      "conexa": "Desenvolvimento de funcionalidades e manutenção de aplicações em React e Angular, com colaboração no design system e nas bibliotecas internas.",
+      "conexaJunior": "Desenvolvimento e manutenção de aplicações em React e TypeScript, além de sistemas legados em Vue 2 e JSP.",
+      "n1": "Atuação em lojas de e-commerce utilizando VTEX e VTEX IO."
+    },
+    "education": {
+      "software": "Engenharia de Software",
+      "systems": "Análise e Desenvolvimento de Sistemas"
+    }
+  }
+}

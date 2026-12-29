@@ -1,0 +1,2 @@
+Actual recording: https://github.com/jonathanpauluze/otamaroll/blob/423d79a6535945f428b47ccad4ab7a44a849b11e/docs/otamaroll.gif
+The original file is copied without modification as demo.gif. poster.png is frame 40, coalesced from that same GIF. No sound is embedded.

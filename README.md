@@ -1,34 +1,45 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Jonathan Pauluze — Portfolio
 
-## Getting Started
+Personal developer portfolio built with Next.js 16, React 19, TypeScript and next-intl.
 
-First, run the development server:
+## Development
 
-```bash
+Requires Node.js 20.9 or later.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open <http://localhost:3000>.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+```sh
+npm run lint
+npm run typecheck
+npm run build
+npm run start
+```
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+## Structure
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+- `app/[locale]/`: shared localized page and layout.
+- `i18n/` and `messages/`: locale routing and translation dictionaries.
+- `components/portfolio/`: interactive hero, project preview, command palette and sound experiment.
+- `lib/profile.ts`: professional experience, education and external links.
+- `lib/artwork.ts`: seeded Canvas artwork renderer.
+- `styles/globals.css`: responsive editorial layout, light/dark theme and motion.
+- `public/`: portrait, locally hosted Figtree font and existing résumé.
 
-## Learn More
+The Otamaroll preview uses the real silent GIF recording from [its repository](https://github.com/jonathanpauluze/otamaroll) (`docs/otamaroll.gif`, commit `423d79a`), with a still frame extracted from the same recording. The recording plays only when requested and stops when it leaves the viewport. The artwork is rendered locally using Canvas; the hidden instrument synthesizes individual notes locally using Web Audio, without autoplay.
 
-To learn more about Next.js, take a look at the following resources:
+## Internationalization
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Portuguese (Brazil) is served at `/`; English is served at `/en`. Both routes render the same page through next-intl. Translations live in `messages/pt-BR.json` and `messages/en.json`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+## Interaction
 
-## Deploy on Vercel
+The portfolio respects system color and reduced-motion preferences. A manually selected theme is retained across visits. Each page load picks a different artwork pattern when session storage is available; all patterns and variations remain accessible in the command palette. Open the command palette with `Cmd+K` on macOS or `Ctrl+K` elsewhere.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Contributions
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Use English [Conventional Commits](https://www.conventionalcommits.org/), for example `feat: add a project` or `fix: improve keyboard navigation`.
