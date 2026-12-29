@@ -227,8 +227,7 @@ function rhythm(c: Brush, t: number) {
     polygon(c, '#efa4c9', edge, 0, edge + 4, 0, edge - 56, 144, edge - 60, 144)
   } else track(horizontal)
 }
-function indie(c: Brush, t: number) {
-  // The camera climbs one ledge per jump. Six jumps form a seamless loop.
+function indie(c: Brush, t: number, image: HTMLImageElement) {
   c.save()
   c.scale(2, 2)
   const sky = c.createLinearGradient(0, 0, 0, 72)
@@ -236,17 +235,12 @@ function indie(c: Brush, t: number) {
   sky.addColorStop(1, '#81507e')
   c.fillStyle = sky
   c.fillRect(0, 0, 240, 72)
-  circle(c, 167, 19, 13, '#ffdcad')
-  circle(c, 172, 15, 12, '#322349')
+  circle(c, 211, 17, 13, '#ffdcad')
+  circle(c, 216, 13, 12, '#322349')
   for (let i = 1; i < 48; i++) {
     c.fillStyle = Math.sin(i + t * 3) > 0 ? '#fff3cd' : '#bca6d1'
     c.fillRect((i * 73) % 240, (i * i * 13) % 66, 1, 1)
   }
-  const step = t / 1.05,
-    level = Math.floor(step),
-    phase = step - level
-  const p = Math.min(1, phase / 0.76)
-  const camera = level + p * p * (3 - 2 * p)
   for (const side of [-1, 1]) {
     for (let j = 0; j < 10; j++) {
       const x = side < 0 ? j * 7 : 233 - j * 7
@@ -257,45 +251,124 @@ function indie(c: Brush, t: number) {
       c.fillRect(x, y + 14, 7, 72)
     }
   }
-  const steps = [91, 128, 155, 119, 81, 53]
-  const at = (i: number) => steps[(i + 6) % 6]
-  for (let j = level - 1; j <= level + 3; j++) {
-    const x = at(j),
-      y = Math.round(49 + (camera - j) * 24)
-    c.fillStyle = '#211a34'
-    c.fillRect(x - 14, y, 28, 6)
-    c.fillStyle = '#795a9d'
-    c.fillRect(x - 12, y + 2, 24, 2)
-    c.fillStyle = '#96dfcd'
-    c.fillRect(x - 14, y, 28, 2)
-    if (j > level && !(j === level + 1 && p > 0.78)) {
-      c.fillStyle = '#ffce74'
-      c.fillRect(x - 1, y - 11, 2, 6)
-      c.fillRect(x - 3, y - 9, 6, 2)
+  for (const [left, top, width] of [
+    [0, 57, 66],
+    [89, 43, 39],
+    [170, 42, 70],
+  ]) {
+    c.fillStyle = '#16142e'
+    c.fillRect(left, top, width, 72 - top)
+    c.fillStyle = '#674d91'
+    c.fillRect(left, top, width, 5)
+    c.fillStyle = '#8de1dc'
+    c.fillRect(left, top, width, 2)
+    for (let i = 1; i < width - 4; i += 6) {
+      c.fillStyle = '#443566'
+      c.fillRect(left + i, top + 5, 4, 2 + (i % 7))
     }
   }
-  const dir = Math.sign(at(level + 1) - at(level))
-  c.translate(
-    Math.round(at(level) + (at(level + 1) - at(level)) * p),
-    Math.round(49 + (camera - level) * 24 - 24 * p - 68 * p * (1 - p)),
-  )
-  c.scale(dir, 1)
-  const squash =
-    phase > 0.76
-      ? Math.round(2 * Math.sin(((phase - 0.76) * Math.PI) / 0.24))
-      : 0
-  c.fillStyle = '#f784a7'
-  c.fillRect(-11, -7 + squash, 10, 2)
-  c.fillRect(-14, -8 + squash, 4, 2)
-  c.fillStyle = '#ffebbf'
-  c.fillRect(-4, -12 + squash, 9, 8)
-  c.fillRect(-3, -14 + squash, 2, 3)
-  c.fillRect(3, -14 + squash, 2, 3)
-  c.fillStyle = '#241b37'
-  c.fillRect(0, -10 + squash, 1, 2)
-  c.fillRect(3, -10 + squash, 1, 2)
-  c.fillStyle = '#a89af6'
-  c.fillRect(-4, -5 + squash, 8, 5 - squash)
+  for (let x = 170; x < 211; x += 8) {
+    polygon(c, '#ff7394', x, 42, x + 4, 33, x + 8, 42)
+    polygon(c, '#fff2c8', x, 42, x + 4, 33, x + 4, 38)
+  }
+  const phase = t % 3.6
+  const progress = (start: number, duration: number) =>
+    Math.min(1, Math.max(0, (phase - start) / duration))
+  const jump = progress(0.62, 0.72)
+  const dash = progress(1.74, 0.22)
+  const fall = progress(1.96, 0.36)
+  const x =
+    22 +
+    34 * progress(0.16, 0.46) +
+    46 * jump +
+    15 * progress(1.45, 0.29) +
+    56 * dash +
+    13 * fall
+  const y =
+    57 - 14 * jump - 68 * jump * (1 - jump) - 24 * dash + 14 * fall * fall
+  const dead = phase >= 2.32
+  if (dead) {
+    const spawn = phase > 2.95
+    const r = spawn ? 1 - progress(3.02, 0.42) : progress(2.32, 0.53)
+    c.globalAlpha = 1 - r
+    for (let i = 0; i < 12; i++) {
+      const angle = (i * Math.PI) / 6 + r * 0.5
+      c.fillStyle = i % 2 ? '#ff91b5' : '#fff2ca'
+      c.fillRect(
+        Math.round((spawn ? 22 : 186) + Math.cos(angle) * 25 * r),
+        Math.round((spawn ? 50 : 26) + Math.sin(angle) * 25 * r),
+        3,
+        3,
+      )
+    }
+    c.globalAlpha = 1
+    if (phase < 3.44) {
+      c.restore()
+      return
+    }
+  }
+  if (dash > 0 && fall < 1) {
+    for (let i = 1; i <= 5; i++) {
+      const d = dash * (1 - i * 0.16)
+      c.globalAlpha = (1 - fall) * (1 - i * 0.15)
+      c.fillStyle = '#83faff'
+      c.fillRect(Math.round(112 + 56 * d), Math.round(32 - 24 * d), 10, 9)
+    }
+    c.globalAlpha = 1
+  }
+  c.translate(dead ? 22 : Math.round(x), dead ? 57 : Math.round(y))
+  if (image.naturalWidth) {
+    const running =
+      (phase > 0.16 && phase < 0.62) || (phase > 1.45 && phase < 1.74)
+    const spent = dash > 0 && !dead
+    let frame = 0
+    if (running) frame = [1, 2, 3, 4][Math.floor(t * 14) % 4]
+    else if (jump > 0 && jump < 1) frame = jump < 0.5 ? 5 : 7
+    else if (spent) frame = fall === 0 ? 6 : 7
+    else if (phase >= 1.34 && phase <= 1.45) frame = 8
+
+    // Each body frame is foot-aligned. Anchor the flowing hair to its head.
+    const headX = [0, 2, 0, 1, 0, 2, 3, 0, 1][frame]
+    const headY = frame === 6 ? -10 : frame === 0 || frame === 2 ? -12 : -11
+    const hair = spent ? '#58ceff' : '#ae3432'
+    const shade = spent ? '#246dce' : '#772c27'
+    const edge = '#160f21'
+    const drift = frame === 6 ? 2 : running || frame === 5 ? 1 : 0
+    c.translate(headX, headY)
+    // Short tapered lock tucked behind the shoulder.
+    c.fillStyle = edge
+    c.fillRect(-5, -1, 4, 6)
+    c.fillRect(-6 - drift, 3, 4 + drift, 3)
+    c.fillRect(-6 - drift, 5, 3, 2)
+    c.fillStyle = hair
+    c.fillRect(-4, -1, 3, 5)
+    c.fillRect(-5 - drift, 3, 3 + drift, 2)
+    c.fillRect(-5 - drift, 5, 1, 1)
+    c.translate(-headX, -headY)
+    c.imageSmoothingEnabled = false
+    c.drawImage(image, frame * 16, 0, 16, 16, -8, -16, 16, 16)
+    c.translate(headX, headY)
+    c.fillStyle = edge
+    c.fillRect(-2, -4, 5, 1)
+    c.fillRect(-3, -3, 7, 2)
+    c.fillRect(-4, -2, 9, 2)
+    c.fillRect(4, 0, 1, 3)
+    c.fillRect(3, 2, 1, 1)
+    c.fillStyle = '#d49b6b'
+    c.fillRect(-2, 0, 5, 2)
+    c.fillStyle = '#ffe0ab'
+    c.fillRect(-2, 1, 5, 1)
+    c.fillRect(-1, 2, 3, 1)
+    c.fillStyle = shade
+    c.fillRect(-2, -3, 5, 2)
+    c.fillRect(-3, -2, 7, 2)
+    c.fillStyle = hair
+    c.fillRect(-1, -3, 3, 1)
+    c.fillRect(-3, -2, 6, 2)
+    c.fillRect(-4, -1, 4, 1)
+    c.fillRect(-4, 0, 2, 3)
+    c.fillRect(2, -1, 2, 1)
+  }
   c.restore()
 }
 function cards(c: Brush, t: number) {
@@ -475,65 +548,60 @@ function panel(
     c.fill()
   }
 }
-function cinema(c: Brush, t: number) {
-  c.translate(-72, 0)
-  // A tiny film projector with a landscape scrolling inside its frame.
+function cinema(c: Brush, t: number, image: HTMLImageElement) {
+  if (!image.naturalWidth) return
+  const surge = Math.max(0, Math.cos(t * 1.8)) ** 8
+  const frame = new Path2D('M0 24L352 3L310 120L0 142Z')
   c.save()
-  polygon(c, '#ffda9824', 161, 66, 317, 15, 317, 129, 161, 94)
-  panel(c, 181, 14, 202, 116, '#100f1b')
-  for (let i = 0; i < 15; i++) {
-    c.fillStyle = '#726885'
-    c.fillRect(186 + i * 13, 18, 7, 5)
-    c.fillRect(186 + i * 13, 121, 7, 5)
-  }
-  c.save()
-  c.beginPath()
-  c.rect(186, 27, 192, 90)
-  c.clip()
-  const sky = c.createLinearGradient(0, 27, 0, 117)
-  sky.addColorStop(0, '#514580')
-  sky.addColorStop(1, '#ffac89')
-  c.fillStyle = sky
-  c.fillRect(186, 27, 192, 90)
-  circle(c, 316, 60, 20, '#ffdfa5')
-  for (let j = 0; j < 3; j++) {
-    c.fillStyle = ['#93618a', '#533e6d', '#292239'][j]
-    c.beginPath()
-    c.moveTo(186, 117)
-    for (let x = 186; x <= 380; x += 2) {
-      const u = x + t * (6 + j * 10)
-      c.lineTo(
-        x,
-        77 + j * 13 + 8 * Math.sin(u * 0.042 + j) + 4 * Math.cos(u * 0.089),
-      )
-    }
-    c.lineTo(380, 117)
-    c.fill()
+  c.clip(frame)
+  c.translate(166, 78)
+  const scale = 0.43 + 0.025 * surge
+  c.scale(scale, scale)
+  c.translate(-465, -515)
+  c.drawImage(image, 0, 0, 902, 1208)
+  c.globalCompositeOperation = 'screen'
+  for (const [x, y] of [
+    [362, 502],
+    [576, 529],
+  ]) {
+    const radius = 39 + 43 * surge
+    const light = c.createRadialGradient(x, y, 0, x, y, radius)
+    light.addColorStop(0, '#4cffffaa')
+    light.addColorStop(0.4, '#00caff88')
+    light.addColorStop(1, '#008cff00')
+    c.fillStyle = light
+    c.fillRect(x - radius, y - radius, radius * 2, radius * 2)
+    const width = 29 + 125 * surge
+    polygon(c, '#caffff', x - width, y, x, y - 2, x + width, y, x, y + 2)
   }
   c.restore()
-  panel(c, 85, 60, 60, 41, '#c4b7f9')
-  polygon(c, '#ffcb99', 145, 73, 162, 65, 162, 94, 145, 86)
-  for (const x of [96, 135]) {
-    circle(c, x, 43, 19, '#b9acf1')
-    for (let i = 0; i < 5; i++) {
-      const a = t * 2 + (i * 2 * Math.PI) / 5
-      circle(c, x + 11 * Math.cos(a), 43 + 11 * Math.sin(a), 4.6, '#272334')
-    }
+  c.save()
+  c.globalCompositeOperation = 'screen'
+  for (let i = 0; i < 25; i++) {
+    const p = (t * 0.38 + i * 0.173) % 1
+    const x = ((i * 137) % 345) + p * 46
+    const y = 139 - p * 132 - x * 0.05
+    c.globalAlpha = Math.sin(Math.PI * p) * 0.9
+    circle(c, x, y, 0.7 + (i % 3) * 0.55, i % 2 ? '#f6a8ff' : '#b9eeff')
   }
-  circle(c, 98, 80, 5, '#272334')
-  for (const side of [-1, 1])
+  for (const x of [5, 263]) {
+    const shift = 10 * Math.sin(2 * t + x)
+    c.globalAlpha = 0.55 + surge * 0.4
+    c.shadowColor = '#b22aff'
+    c.shadowBlur = 12
     polygon(
       c,
-      '#c4b7f9',
-      113,
-      101,
-      119,
-      101,
-      119 + side * 20,
-      123,
-      113 + side * 20,
-      123,
+      '#fa93ff',
+      x,
+      141,
+      x + 55 + shift,
+      70,
+      x + 134,
+      1,
+      x + 62 + shift,
+      71,
     )
+  }
   c.restore()
 }
 function wishlist(c: Brush, t: number) {
@@ -633,9 +701,10 @@ export default function PadScene({ pad }: { pad: number }) {
       }
       draw(begin)
     }
-    if (pad === 0) {
+    const asset = { 0: '/a7x.png', 3: '/indie.png', 7: '/gojo.png' }[pad]
+    if (asset) {
       image.onload = start
-      image.src = '/a7x.png'
+      image.src = asset
     }
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting
